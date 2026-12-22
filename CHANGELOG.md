@@ -1,5 +1,70 @@
 # Changelog
 
+## [2.12.0](https://github.com/google/adk-go/compare/v2.11.0...v2.12.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **model,session:** carry live session ID on live responses and events ([#2848](https://github.com/google/adk-go/issues/2848))
+
+### Features
+
+* **agentregistry:** opt-in MCP tool name prefix ([#3014](https://github.com/google/adk-go/issues/3014)) (@KookaS) ([a39e57a](https://github.com/google/adk-go/commit/a39e57a73462fe7e272dde9c8014f4727ec49809))
+* **artifact:** add filesystem store package for fileartifact ([#2985](https://github.com/google/adk-go/issues/2985)) ([@foxfrikses](https://github.com/foxfrikses)) ([4e860f2](https://github.com/google/adk-go/commit/4e860f2787b95c3d09311819e1a93fb1c436433c))
+* **exp/calltelemetry:** trace agents' own calls ([#3048](https://github.com/google/adk-go/issues/3048)) ([@wolo-lab](https://github.com/wolo-lab)) ([dc176b2](https://github.com/google/adk-go/commit/dc176b23438673843217e15328076c75e9faab05))
+* **exp/traced:** name a wrapped model's provider ([#3084](https://github.com/google/adk-go/issues/3084)) ([@wolo-lab](https://github.com/wolo-lab)) ([e4dd9e0](https://github.com/google/adk-go/commit/e4dd9e083aefbbe9ccdd157822eff56dd550d197))
+* **exp:** add Gemini Decisions classifier ([#3022](https://github.com/google/adk-go/issues/3022)) ([@rafal-glowinski](https://github.com/rafal-glowinski)) ([ffbca52](https://github.com/google/adk-go/commit/ffbca52a4ea8a816298dfce1f616da5c3f3aad1a))
+* **exp:** add multi-question routing to classifier.Node ([#3021](https://github.com/google/adk-go/issues/3021)) ([@rafal-glowinski](https://github.com/rafal-glowinski)) ([e8f8103](https://github.com/google/adk-go/commit/e8f8103f314038ed88bb87865bf8625af1d6db3a))
+* **exp:** add RefusalAnswer to classifier ([#3020](https://github.com/google/adk-go/issues/3020)) ([@rafal-glowinski](https://github.com/rafal-glowinski)) ([fe3cad2](https://github.com/google/adk-go/commit/fe3cad279e1495ff905bf59120f6c0c2fcf037e1))
+* **model,session:** carry live session ID on live responses and events ([#2848](https://github.com/google/adk-go/issues/2848)) ([@jjsasha63](https://github.com/jjsasha63)) ([b9506a9](https://github.com/google/adk-go/commit/b9506a92b4385fd66df7269ee00ced37f47c65da))
+* **telemetry:** add experimental skill load metrics ([#3008](https://github.com/google/adk-go/issues/3008)) ([@argaj](https://github.com/argaj)) ([c59304a](https://github.com/google/adk-go/commit/c59304a2eee8a72296d304c45027853eb6006a4b))
+* **telemetry:** add skill span telemetry and semantic error types ([#3006](https://github.com/google/adk-go/issues/3006)) ([@argaj](https://github.com/argaj)) ([166ecb0](https://github.com/google/adk-go/commit/166ecb031b81cb485dfb990fdd92be0ff40ebefe))
+* **telemetry:** land experimental metrics stack on main ([#3032](https://github.com/google/adk-go/issues/3032)) ([@wolo-lab](https://github.com/wolo-lab)) ([5aebf38](https://github.com/google/adk-go/commit/5aebf38e91ae62b065b4b88f2ceffa42b64ac24b))
+
+
+### Bug Fixes
+
+* **adka2a:** carry a file URI's video metadata over A2A ([#3051](https://github.com/google/adk-go/issues/3051)) ([@sandeepvijayarao09](https://github.com/sandeepvijayarao09)) ([0a63d27](https://github.com/google/adk-go/commit/0a63d27204a2861b169636847d9a22ed0201cc09)), refs [#3049](https://github.com/google/adk-go/issues/3049)
+* **adka2a:** keep only user parts from a caller ([#3088](https://github.com/google/adk-go/issues/3088)) (@Vivek1106-04) ([f403f85](https://github.com/google/adk-go/commit/f403f85c9efb56b62b1310fa4bbc3a40970f32f4)), refs [#3087](https://github.com/google/adk-go/issues/3087)
+* **adkrest:** expose public event metadata ([#3085](https://github.com/google/adk-go/issues/3085)) (@RIYA1001) ([dfb5f05](https://github.com/google/adk-go/commit/dfb5f0552718149564283d55460ec488260aaf35)), refs [#2953](https://github.com/google/adk-go/issues/2953)
+* **agentengine:** return 400 Bad Request for unrecognized class_method and invalid input JSON ([#3039](https://github.com/google/adk-go/issues/3039)) ([@karthik-0306](https://github.com/karthik-0306)) ([54dc7cf](https://github.com/google/adk-go/commit/54dc7cf643585dc0bacf1b54d126552221ce13cc)), refs [#3036](https://github.com/google/adk-go/issues/3036)
+* **apigee:** guard nil request and avoid mutating req.Model in GenerateContent ([#3038](https://github.com/google/adk-go/issues/3038)) ([@karthik-0306](https://github.com/karthik-0306)) ([ba9f661](https://github.com/google/adk-go/commit/ba9f661407a52a91c831e1668346c74bd3cbee6e)), refs [#3035](https://github.com/google/adk-go/issues/3035)
+* **backport:** retire declined v1 queue entries ([#2710](https://github.com/google/adk-go/issues/2710)) (wangshun) ([d08c5e5](https://github.com/google/adk-go/commit/d08c5e585bc2aab08c41fd662ff6c2a93ea9a641))
+* **compaction:** choose the longest run past a blocked head ([#3031](https://github.com/google/adk-go/issues/3031)) ([@daierenao](https://github.com/daierenao)) ([a6f3e8b](https://github.com/google/adk-go/commit/a6f3e8bce7cfd7cdd79cec5427efb011096f89eb)), refs [#3029](https://github.com/google/adk-go/issues/3029)
+* **converters:** keep a large integer exact on the A2A wire ([#3047](https://github.com/google/adk-go/issues/3047)) ([@sandeepvijayarao09](https://github.com/sandeepvijayarao09)) ([43516c8](https://github.com/google/adk-go/commit/43516c80070ca3579e0dd9b937f307fdd7876ae3)), refs [#3046](https://github.com/google/adk-go/issues/3046)
+* **exampletool:** write function responses in examples as JSON ([#3071](https://github.com/google/adk-go/issues/3071)) ([@frostyhand](https://github.com/frostyhand)) ([86631c3](https://github.com/google/adk-go/commit/86631c3736e954bb2a7f3d1959f3787b38584c38)), refs [#3070](https://github.com/google/adk-go/issues/3070)
+* **gcsartifact:** keep the artifact display name ([#3080](https://github.com/google/adk-go/issues/3080)) (@Vivek1106-04) ([7272066](https://github.com/google/adk-go/commit/7272066f5e7ed1b94e387062f1b6fb39bad544e8))
+* **llmagent:** store parsed OutputSchema value under OutputKey ([#2801](https://github.com/google/adk-go/issues/2801)) (wangshun) ([0ce7b74](https://github.com/google/adk-go/commit/0ce7b74624e67ae8ff27c25894c193a2e4ce51ff)), refs [#2799](https://github.com/google/adk-go/issues/2799)
+* **llminternal,context:** track live resumption handle per connection instead of on InvocationContext ([#3065](https://github.com/google/adk-go/issues/3065)) ([@foxfrikses](https://github.com/foxfrikses)) ([b0d7da6](https://github.com/google/adk-go/commit/b0d7da6d64309ce04cca5add0597db00eca959e3))
+* **llminternal:** join live connection pumps on close and buffer all terminal errors ([#3064](https://github.com/google/adk-go/issues/3064)) ([@foxfrikses](https://github.com/foxfrikses)) ([b80b7d8](https://github.com/google/adk-go/commit/b80b7d8bc5662cc8caf1ebd676c196fe2e0ce2a3))
+* **llminternal:** keep empty streamed arguments ([#3079](https://github.com/google/adk-go/issues/3079)) (@Vivek1106-04) ([f9b08df](https://github.com/google/adk-go/commit/f9b08df5a730174a0a9dbc9ee3fe06bd21207384))
+* **llminternal:** send each tool result once ([#3074](https://github.com/google/adk-go/issues/3074)) (@Vivek1106-04) ([ad54db7](https://github.com/google/adk-go/commit/ad54db76aa5acca7ffcee41bde3589b003e520b9))
+* **llminternal:** track live streaming tools by pointer identity and cancel outside lock ([#3063](https://github.com/google/adk-go/issues/3063)) ([@foxfrikses](https://github.com/foxfrikses)) ([c5f7594](https://github.com/google/adk-go/commit/c5f7594dd9b67b33eb5a075f8627490440745bfb))
+* **loggingplugin:** count tool-use and thought tokens in the console usage line ([#3043](https://github.com/google/adk-go/issues/3043)) ([@adityakumar027](https://github.com/adityakumar027)) ([2feab5d](https://github.com/google/adk-go/commit/2feab5d2fdc015e0661284ac195a74d2fd960e11))
+* **mcptoolset:** stop on a repeated list cursor ([#3081](https://github.com/google/adk-go/issues/3081)) (@Vivek1106-04) ([d523d5b](https://github.com/google/adk-go/commit/d523d5b88bae257635e4cd9f69a950abe4667c0e))
+* **memory/sqlitememory:** keep marks in script runs ([#2931](https://github.com/google/adk-go/issues/2931)) (@Vivek1106-04) ([55ef6fa](https://github.com/google/adk-go/commit/55ef6fafa441d6929146a85d31ad5f1d48d88e5c))
+* **model/gemini:** count non-text parts when estimating context cache prefix tokens ([#2502](https://github.com/google/adk-go/issues/2502)) ([@6](https://github.com/6)Riemann9) ([c5f2f7a](https://github.com/google/adk-go/commit/c5f2f7a464e1125bfab796d89b5595d36f7dbaac))
+* **model:** preserve literal values during schema conversion ([#2928](https://github.com/google/adk-go/issues/2928)) ([@ktsoator](https://github.com/ktsoator)) ([b339458](https://github.com/google/adk-go/commit/b3394585c0eaccf27dad42dcbac88392edf6c849))
+* **openaimodel:** prevent same-name Responses calls from borrowing arguments ([#2764](https://github.com/google/adk-go/issues/2764)) ([@ktsoator](https://github.com/ktsoator)) ([7f6d912](https://github.com/google/adk-go/commit/7f6d9123115cdc786d63fc2a24462e4302b5bf36)), refs [#2763](https://github.com/google/adk-go/issues/2763)
+* **plugininternal:** turn a plugin callback panic into an error ([#2732](https://github.com/google/adk-go/issues/2732)) ([@sandeepvijayarao09](https://github.com/sandeepvijayarao09)) ([bad2379](https://github.com/google/adk-go/commit/bad2379db801484e0daaa12f514b57252077336a)), refs [#2730](https://github.com/google/adk-go/issues/2730)
+* **remoteagent:** keep a remote task that is waiting for authorization ([#2374](https://github.com/google/adk-go/issues/2374)) (@Shay-Deng) ([bb3b094](https://github.com/google/adk-go/commit/bb3b094f184ffca847f4f826c9a24f147c45d43c)), refs [#2373](https://github.com/google/adk-go/issues/2373)
+* **runconfig:** trim whitespace around the ADK_MAX_LLM_CALLS override ([#2803](https://github.com/google/adk-go/issues/2803)) (@PratikDhanave) ([9b48688](https://github.com/google/adk-go/commit/9b486880e597b7146af0b04ff0a8015e21ab6871)), refs [#2802](https://github.com/google/adk-go/issues/2802)
+* **session/vertexai:** preserve EventActions fields via raw_event ([#2877](https://github.com/google/adk-go/issues/2877)) ([@karthik-0306](https://github.com/karthik-0306)) ([e516084](https://github.com/google/adk-go/commit/e516084119e5e8a4ded27588e5480b825755f528)), refs [#2876](https://github.com/google/adk-go/issues/2876)
+* **session:** assign current time on AppendEvent when timestamp is zero ([#3037](https://github.com/google/adk-go/issues/3037)) ([@karthik-0306](https://github.com/karthik-0306)) ([677db8c](https://github.com/google/adk-go/commit/677db8c2d8b9dcb6b8e0a0dfaba73fb1a79d8c35)), refs [#3034](https://github.com/google/adk-go/issues/3034)
+* **utils:** give repeated call IDs a fresh ID ([#3075](https://github.com/google/adk-go/issues/3075)) (@Vivek1106-04) ([4dba6e4](https://github.com/google/adk-go/commit/4dba6e4b76b84824282d0fe23f110d8b849e035f))
+* **utils:** validate anyOf and null schemas ([#2752](https://github.com/google/adk-go/issues/2752)) (@KarmanyaIyer) ([8747d7f](https://github.com/google/adk-go/commit/8747d7ff3eafbd98fa015231e00768d477f04b5c)), refs [#2751](https://github.com/google/adk-go/issues/2751)
+* **vertexairag:** keep distinct memory events with the same timestamp ([#3069](https://github.com/google/adk-go/issues/3069)) ([@ktsoator](https://github.com/ktsoator)) ([23da3e7](https://github.com/google/adk-go/commit/23da3e775f51a31243d7b8c3f4968e5965f8443a))
+* **workflow:** correct FunctionNode input type errors and docs ([#2746](https://github.com/google/adk-go/issues/2746)) ([@indurireddy](https://github.com/indurireddy)-TF) ([42a8f64](https://github.com/google/adk-go/commit/42a8f642f50db28e33f0bdf5898bf0698182e44c))
+* **workflow:** preserve declared result fields on resume ([#3083](https://github.com/google/adk-go/issues/3083)) ([@ktsoator](https://github.com/ktsoator)) ([116588f](https://github.com/google/adk-go/commit/116588fae29ffffbc54d1131f8261f55d4cdbebe))
+* **workflow:** recover a panic in a node wrapped by ParallelWorker ([#2917](https://github.com/google/adk-go/issues/2917)) (@Trainingcqy) ([63a34bb](https://github.com/google/adk-go/commit/63a34bb93fb30b66c7c4c2712e6722373e0321ce)), refs [#2916](https://github.com/google/adk-go/issues/2916)
+
+
+### Documentation
+
+* **examples:** explain Responses console streaming defaults ([#3030](https://github.com/google/adk-go/issues/3030)) (@ZainnQureshii) ([b4169f7](https://github.com/google/adk-go/commit/b4169f74389c0555fcbe7d28145f46aaed438c8c))
+* **telemetry:** correct RootAgentName doc ([#3052](https://github.com/google/adk-go/issues/3052)) ([@wolo-lab](https://github.com/wolo-lab)) ([6610fde](https://github.com/google/adk-go/commit/6610fdef7a8def5d7bfd8735c959c40862a16fd6))
+* **workflow:** clarify which samples require a Gemini API key ([#3026](https://github.com/google/adk-go/issues/3026)) (@ZainnQureshii) ([c0d3c68](https://github.com/google/adk-go/commit/c0d3c6843e665a3eb5bd91aaacfb8023a4f0fdbf))
+
 ## [2.11.0](https://github.com/google/adk-go/compare/v2.10.0...v2.11.0) (2026-12-18)
 
 
